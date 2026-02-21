@@ -1,0 +1,75 @@
+<style>
+/* --- DUBAI LUXURY PREDICTIVE SEARCH --- */
+:root {
+    --gold-primary: #aa771c;
+    --gold-light: #e3cda1;
+    --gold-dark: #8a5e10;
+}
+
+/* 1. Container Styling */
+.predictive-search--header {
+    background-color: #fff !important;
+    border: 1px solid var(--gold-light) !important;
+    border-top: none !important; /* Seamless connection to input */
+    box-shadow: 0 15px 30px rgba(170, 119, 28, 0.1) !important;
+    border-radius: 0 0 2px 2px !important;
+    overflow-y: auto !important;
+    max-height: 70vh !important; /* Prevent taking up full screen */
+}
+
+/* 2. Luxurious Scrollbar */
+.predictive-search--header::-webkit-scrollbar {
+    width: 4px;
+}
+.predictive-search--header::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.02);
+}
+.predictive-search--header::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--gold-light), var(--gold-primary));
+    border-radius: 4px;
+}
+
+/* 3. Gold Loading Spinner */
+.predictive-search__loading-state {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+.predictive-search__loading-state .spinner {
+    width: 30px;
+    height: 30px;
+}
+.predictive-search__loading-state .spinner .path {
+    stroke: var(--gold-primary) !important;
+    stroke-width: 4px;
+}
+
+/* 4. Result Item Styling (Applied to dynamic content) */
+.predictive-search__item {
+    border-bottom: 1px solid rgba(170, 119, 28, 0.1) !important;
+    padding: 15px !important;
+    transition: all 0.3s ease !important;
+}
+.predictive-search__item:last-child {
+    border-bottom: none !important;
+}
+.predictive-search__item:hover {
+    background-color: rgba(170, 119, 28, 0.03) !important;
+}
+.predictive-search__item-heading {
+    font-weight: 700 !important;
+    color: #000 !important;
+    text-transform: uppercase !important;
+    font-size: 12px !important;
+    letter-spacing: 0.5px !important;
+}
+.predictive-search__item--term {
+    color: var(--gold-primary) !important;
+    font-weight: 700 !important;
+}
+</style>
+
+<div class="predictive-search predictive-search--header quickSearchResultsWrap" tabindex="-1" data-predictive-search>
+    {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+</div>
+<span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
